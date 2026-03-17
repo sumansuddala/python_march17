@@ -1,14 +1,15 @@
-on:
-    push:
-        branches:
-            - main
+name: Secret Demo
+
+on: workflow_dispatch
 
 jobs:
-    contrib-readme-job:
-        runs-on: ubuntu-latest
-        name: A job to automate contrib in readme
-        steps:
-            - name: Contribute List
-              uses: akhilmhdh/contributors-readme-action@v2.3.3
-              env:
-                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  demo:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Use Password
+        run: |
+          echo "Logging in..."
+          echo "Password is $PASSWORD"
+        env:
+          PASSWORD: ${{ secrets.MY_PASSWORD }}
